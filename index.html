@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SOLDIERS TM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Orbitron:wght@400;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --magenta: #ff00ff;
+      --cyan: #00ffff;
+      --neon-green: #39ff14;
+      --dark: #050508;
+      --dark2: #0d0d14;
+      --purple: #7b00ff;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--dark);
+      color: #fff;
+      font-family: 'Share Tech Mono', monospace;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* CUSTOM CURSOR */
+    .cursor {
+      position: fixed;
+      width: 12px; height: 12px;
+      background: var(--cyan);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: width 0.2s, height 0.2s, background 0.2s;
+      mix-blend-mode: screen;
+    }
+    .cursor-ring {
+      position: fixed;
+      width: 40px; height: 40px;
+      border: 2px solid var(--magenta);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: all 0.15s ease;
+      mix-blend-mode: screen;
+    }
+    body:has(a:hover) .cursor { background: var(--magenta); width: 20px; height: 20px; }
+    body:has(a:hover) .cursor-ring { border-color: var(--cyan); width: 60px; height: 60px; }
+
+    /* SCANLINES OVERLAY */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0,0,0,0.05) 2px,
+        rgba(0,0,0,0.05) 4px
+      );
+      pointer-events: none;
+      z-index: 1000;
+    }
+
+    /* NOISE TEXTURE */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: -200%;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 999;
+      opacity: 0.3;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      position: relative;
+      padding: 0;
+      height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: linear-gradient(135deg, #0a0010, #000820, #0a0010);
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(255,0,255,0.25) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 50%, rgba(0,255,255,0.2) 0%, transparent 60%);
+      animation: headerPulse 4s ease-in-out infinite alternate;
+    }
+
+    @keyframes headerPulse {
+      0% { opacity: 0.6; }
+      100% { opacity: 1; }
+    }
+
+    .logo-img {
+      max-width: 400px;
+      width: 80%;
+      height: auto;
+      position: relative;
+      z-index: 2;
+      filter: drop-shadow(0 0 20px var(--magenta)) drop-shadow(0 0 40px var(--cyan));
+      animation: logoPulse 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes logoPulse {
+      0% { filter: drop-shadow(0 0 15px var(--magenta)) drop-shadow(0 0 30px rgba(0,255,255,0.5)); }
+      100% { filter: drop-shadow(0 0 30px var(--magenta)) drop-shadow(0 0 60px var(--cyan)) drop-shadow(0 0 80px rgba(255,0,255,0.3)); }
+    }
+
+    /* ===== NAV ===== */
+    nav {
+      background: rgba(5,5,8,0.95);
+      backdrop-filter: blur(20px);
+      padding: 0;
+      position: sticky;
+      top: 0;
+      z-index: 500;
+      border-bottom: 1px solid rgba(0,255,255,0.2);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0;
+    }
+
+    nav::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--cyan), var(--magenta), transparent);
+      animation: navLine 3s linear infinite;
+    }
+
+    @keyframes navLine {
+      0% { background-position: -100% 0; }
+      100% { background-position: 200% 0; }
+    }
+
+    nav a {
+      color: rgba(255,255,255,0.7);
+      text-decoration: none;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      padding: 20px 22px;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 0;
+      height: 2px;
+      background: var(--cyan);
+      transition: all 0.3s;
+      transform: translateX(-50%);
+      box-shadow: 0 0 10px var(--cyan);
+    }
+
+    nav a:hover {
+      color: #fff;
+      text-shadow: 0 0 15px var(--cyan);
+    }
+
+    nav a:hover::after { width: 100%; }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+      background: var(--dark);
+    }
+
+    /* GRID BACKGROUND */
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,255,255,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,255,255,0.05) 1px, transparent 1px);
+      background-size: 60px 60px;
+      animation: gridMove 20s linear infinite;
+    }
+
+    @keyframes gridMove {
+      0% { transform: perspective(800px) rotateX(20deg) translateY(0); }
+      100% { transform: perspective(800px) rotateX(20deg) translateY(60px); }
+    }
+
+    /* HERO GLOW ORBS */
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(123,0,255,0.3) 0%, transparent 70%);
+      top: 10%; left: -10%;
+      animation: orbFloat 8s ease-in-out infinite alternate;
+      border-radius: 50%;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(0,255,255,0.2) 0%, transparent 70%);
+      bottom: 5%; right: -5%;
+      animation: orbFloat2 10s ease-in-out infinite alternate;
+      border-radius: 50%;
+    }
+
+    @keyframes orbFloat {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(80px, 60px) scale(1.2); }
+    }
+    @keyframes orbFloat2 {
+      0% { transform: translate(0, 0) scale(1.1); }
+      100% { transform: translate(-60px, -40px) scale(0.9); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      max-width: 900px;
+      padding: 40px 20px;
+    }
+
+    .hero-eyebrow {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.8rem;
+      letter-spacing: 0.4em;
+      color: var(--cyan);
+      margin-bottom: 20px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.3s;
+    }
+
+    .hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(5rem, 15vw, 12rem);
+      line-height: 0.9;
+      margin-bottom: 10px;
+      position: relative;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.5s;
+    }
+
+    .hero h1 .line1 { color: #fff; }
+    .hero h1 .line2 {
+      color: transparent;
+      -webkit-text-stroke: 2px var(--magenta);
+      text-shadow: 0 0 40px rgba(255,0,255,0.5);
+    }
+
+    /* GLITCH EFFECT */
+    .glitch-wrap {
+      position: relative;
+      display: inline-block;
+    }
+
+    .glitch-wrap::before,
+    .glitch-wrap::after {
+      content: attr(data-text);
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      font-family: inherit;
+      font-size: inherit;
+      line-height: inherit;
+    }
+
+    .glitch-wrap::before {
+      color: var(--cyan);
+      -webkit-text-stroke: 0;
+      animation: glitch1 3s infinite;
+      clip-path: polygon(0 0, 100% 0, 100% 40%, 0 40%);
+    }
+
+    .glitch-wrap::after {
+      color: var(--magenta);
+      -webkit-text-stroke: 0;
+      animation: glitch2 3s infinite;
+      clip-path: polygon(0 60%, 100% 60%, 100% 100%, 0 100%);
+    }
+
+    @keyframes glitch1 {
+      0%, 90%, 100% { transform: translate(0); opacity: 0; }
+      91% { transform: translate(-4px, 2px); opacity: 1; }
+      93% { transform: translate(4px, -2px); opacity: 1; }
+      95% { transform: translate(-2px, 0); opacity: 1; }
+      97% { transform: translate(2px, 2px); opacity: 1; }
+      99% { transform: translate(0); opacity: 0; }
+    }
+
+    @keyframes glitch2 {
+      0%, 85%, 100% { transform: translate(0); opacity: 0; }
+      86% { transform: translate(4px, 2px); opacity: 1; }
+      88% { transform: translate(-4px, -2px); opacity: 1; }
+      90% { transform: translate(2px, 0); opacity: 1; }
+      92% { transform: translate(-2px, 2px); opacity: 1; }
+      94% { transform: translate(0); opacity: 0; }
+    }
+
+    .hero-subtitle {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.6);
+      letter-spacing: 0.1em;
+      margin: 30px 0 50px;
+      line-height: 2;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.7s;
+    }
+
+    .hero-subtitle span { color: var(--magenta); }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 15px;
+      padding: 18px 50px;
+      background: transparent;
+      color: #fff;
+      text-decoration: none;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      border: 2px solid var(--cyan);
+      position: relative;
+      overflow: hidden;
+      transition: all 0.4s;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.9s;
+    }
+
+    .hero-cta::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--cyan), var(--magenta));
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+
+    .hero-cta:hover::before { opacity: 1; }
+    .hero-cta:hover { color: #000; border-color: transparent; transform: scale(1.05); }
+
+    .hero-cta span { position: relative; z-index: 1; }
+
+    .cta-arrow {
+      position: relative;
+      z-index: 1;
+      width: 20px;
+      height: 2px;
+      background: currentColor;
+      transition: width 0.3s;
+    }
+    .cta-arrow::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: -4px;
+      width: 8px; height: 8px;
+      border-right: 2px solid currentColor;
+      border-top: 2px solid currentColor;
+      transform: rotate(45deg);
+    }
+    .hero-cta:hover .cta-arrow { width: 30px; }
+
+    /* SCROLL INDICATOR */
+    .scroll-hint {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      animation: fadeIn 1s ease forwards 1.5s;
+    }
+
+    .scroll-hint span {
+      font-size: 0.55rem;
+      letter-spacing: 0.3em;
+      color: rgba(255,255,255,0.4);
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 60px;
+      background: linear-gradient(var(--cyan), transparent);
+      animation: scrollAnim 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollAnim {
+      0% { opacity: 1; transform: scaleY(1) translateY(0); }
+      100% { opacity: 0; transform: scaleY(0.5) translateY(30px); }
+    }
+
+    /* ===== TICKER ===== */
+    .ticker-wrap {
+      background: var(--magenta);
+      padding: 12px 0;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .ticker-track {
+      display: flex;
+      white-space: nowrap;
+      animation: ticker 20s linear infinite;
+      gap: 60px;
+    }
+
+    .ticker-track span {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.15em;
+      color: #000;
+      flex-shrink: 0;
+    }
+
+    .ticker-dot {
+      color: rgba(0,0,0,0.4);
+    }
+
+    @keyframes ticker {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ===== SECTIONS ===== */
+    section { padding: 100px 5%; }
+
+    .section-label {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.4em;
+      color: var(--magenta);
+      margin-bottom: 15px;
+      display: block;
+    }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3rem, 8vw, 6rem);
+      line-height: 1;
+      color: #fff;
+      text-shadow: 0 0 60px rgba(0,255,255,0.3);
+    }
+
+    /* ===== SHOWS ===== */
+    #shows {
+      background: var(--dark2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #shows::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--purple), var(--magenta), var(--cyan), transparent);
+    }
+
+    .shows-header {
+      text-align: center;
+      margin-bottom: 70px;
+    }
+
+    .shows-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2px;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    .show-card {
+      position: relative;
+      background: #0a0a10;
+      overflow: hidden;
+      cursor: none;
+      group: true;
+    }
+
+    .show-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,0,255,0.15), rgba(0,255,255,0.1));
+      opacity: 0;
+      transition: opacity 0.5s;
+      z-index: 2;
+    }
+
+    .show-card:hover::before { opacity: 1; }
+
+    .card-border {
+      position: absolute;
+      inset: 0;
+      border: 1px solid rgba(255,255,255,0.05);
+      transition: border-color 0.5s;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .show-card:hover .card-border { border-color: var(--cyan); box-shadow: inset 0 0 30px rgba(0,255,255,0.05); }
+
+    .card-img-wrap {
+      width: 100%;
+      height: 280px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94), filter 0.5s;
+      filter: saturate(0.7) brightness(0.8);
+    }
+
+    .show-card:hover .card-img-wrap img {
+      transform: scale(1.08);
+      filter: saturate(1.2) brightness(1);
+    }
+
+    .card-img-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(10,10,16,0.95) 0%, transparent 50%);
+    }
+
+    .card-body {
+      padding: 25px 30px 30px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .card-tag {
+      display: inline-block;
+      font-size: 0.6rem;
+      letter-spacing: 0.25em;
+      padding: 4px 10px;
+      border: 1px solid var(--magenta);
+      color: var(--magenta);
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem;
+      letter-spacing: 0.05em;
+      color: #fff;
+      margin-bottom: 12px;
+      line-height: 1.1;
+      transition: color 0.3s;
+    }
+
+    .show-card:hover .card-title { color: var(--cyan); }
+
+    .card-desc {
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.5);
+      line-height: 2;
+    }
+
+    .card-arrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 20px;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      color: var(--cyan);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.4s;
+    }
+
+    .show-card:hover .card-arrow { opacity: 1; transform: translateY(0); }
+
+    /* ===== ABOUT ===== */
+    #sobre-nosotros {
+      background: var(--dark);
+      position: relative;
+    }
+
+    .about-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .about-text .section-title { margin-bottom: 30px; }
+
+    .about-text p {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.55);
+      line-height: 2.2;
+      margin-bottom: 20px;
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      margin-top: 50px;
+    }
+
+    .stat-box {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.06);
+      padding: 30px 25px;
+      transition: all 0.4s;
+    }
+
+    .stat-box:hover {
+      background: rgba(0,255,255,0.05);
+      border-color: var(--cyan);
+    }
+
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3rem;
+      color: var(--magenta);
+      line-height: 1;
+      display: block;
+    }
+
+    .stat-label {
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      color: rgba(255,255,255,0.4);
+      margin-top: 8px;
+      display: block;
+    }
+
+    .about-visual {
+      position: relative;
+    }
+
+    .about-visual-inner {
+      position: relative;
+      padding: 20px;
+    }
+
+    .about-visual-inner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border: 1px solid rgba(255,0,255,0.3);
+      animation: borderPulse 4s ease-in-out infinite;
+    }
+
+    .about-visual-inner::after {
+      content: '';
+      position: absolute;
+      inset: 20px;
+      border: 1px solid rgba(0,255,255,0.2);
+    }
+
+    @keyframes borderPulse {
+      0%, 100% { border-color: rgba(255,0,255,0.3); box-shadow: 0 0 20px rgba(255,0,255,0.1); }
+      50% { border-color: rgba(0,255,255,0.4); box-shadow: 0 0 40px rgba(0,255,255,0.15); }
+    }
+
+    .about-big-text {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(4rem, 10vw, 8rem);
+      line-height: 1;
+      text-align: center;
+      padding: 40px;
+      background: linear-gradient(135deg, var(--magenta), var(--purple), var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: gradShift 5s ease-in-out infinite alternate;
+    }
+
+    @keyframes gradShift {
+      0% { filter: hue-rotate(0deg); }
+      100% { filter: hue-rotate(60deg); }
+    }
+
+    /* ===== SHOP ===== */
+    #shop {
+      background: linear-gradient(180deg, var(--dark) 0%, #0a0015 50%, var(--dark) 100%);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #shop::before {
+      content: '';
+      position: absolute;
+      width: 800px; height: 800px;
+      background: radial-gradient(circle, rgba(123,0,255,0.2) 0%, transparent 70%);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      animation: shopOrb 6s ease-in-out infinite alternate;
+    }
+
+    @keyframes shopOrb {
+      0% { transform: translate(-50%, -50%) scale(0.8); }
+      100% { transform: translate(-50%, -50%) scale(1.2); }
+    }
+
+    .shop-inner { position: relative; z-index: 2; }
+
+    .shop-coming {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(4rem, 12vw, 9rem);
+      background: linear-gradient(135deg, #fff 30%, var(--magenta), var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin: 40px 0;
+      position: relative;
+      display: inline-block;
+      animation: shopGlitch 5s infinite;
+    }
+
+    @keyframes shopGlitch {
+      0%, 89%, 100% { filter: none; }
+      90% { filter: blur(2px); transform: skewX(-5deg); }
+      91% { filter: none; transform: skewX(5deg); }
+      92% { filter: blur(1px); transform: skewX(0); }
+    }
+
+    .shop-text {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.5);
+      line-height: 2.5;
+      max-width: 600px;
+      margin: 0 auto 50px;
+      letter-spacing: 0.05em;
+    }
+
+    .shop-items-preview {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin: 60px 0;
+      flex-wrap: wrap;
+    }
+
+    .shop-item-placeholder {
+      width: 180px;
+      height: 220px;
+      border: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.4s;
+    }
+
+    .shop-item-placeholder::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,0,255,0.05), rgba(0,255,255,0.05));
+    }
+
+    .shop-item-placeholder:hover {
+      border-color: var(--magenta);
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(255,0,255,0.2);
+    }
+
+    .placeholder-icon {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      color: rgba(255,255,255,0.2);
+      text-align: center;
+    }
+
+    .item-num {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-size: 0.55rem;
+      color: rgba(255,255,255,0.15);
+      letter-spacing: 0.2em;
+    }
+
+    .notify-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 15px;
+      padding: 20px 55px;
+      background: transparent;
+      border: 2px solid var(--magenta);
+      color: var(--magenta);
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      text-decoration: none;
+      transition: all 0.4s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .notify-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--magenta);
+      transform: translateX(-101%);
+      transition: transform 0.4s cubic-bezier(0.76, 0, 0.24, 1);
+    }
+
+    .notify-btn:hover::before { transform: translateX(0); }
+    .notify-btn:hover { color: #000; }
+    .notify-btn span { position: relative; z-index: 1; }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #000;
+      padding: 50px 5%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    footer::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--magenta), var(--cyan), transparent);
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-brand {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(255,255,255,0.3);
+      letter-spacing: 0.1em;
+    }
+
+    .footer-copy {
+      font-size: 0.65rem;
+      color: rgba(255,255,255,0.25);
+      letter-spacing: 0.15em;
+    }
+
+    .footer-socials { display: flex; gap: 20px; }
+
+    .social-link {
+      width: 40px; height: 40px;
+      border: 1px solid rgba(255,255,255,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.4);
+      text-decoration: none;
+      font-size: 0.6rem;
+      letter-spacing: 0.05em;
+      transition: all 0.3s;
+    }
+
+    .social-link:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      box-shadow: 0 0 15px rgba(0,255,255,0.3);
+    }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .about-inner { grid-template-columns: 1fr; gap: 50px; }
+      nav a { font-size: 0.55rem; padding: 18px 12px; margin: 0; }
+      .hero h1 { font-size: clamp(4rem, 18vw, 8rem); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CURSOR -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- HEADER -->
+  <header>
+    <img src="imagenes/logo.png" alt="SOLDIERS TM" class="logo-img">
+  </header>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#inicio">Inicio</a>
+    <a href="#shows">Nuestros Shows</a>
+    <a href="#sobre-nosotros">Sobre Nosotros</a>
+    <a href="#shop">Shop</a>
+    <a href="https://www.youtube.com/@SOLDIERS_TM" target="_blank" rel="noopener noreferrer">YouTube</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="hero-grid"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">// ANIMACIÓN SIN REGLAS — EST. 2024</p>
+      <h1>
+        <div class="line1 glitch-wrap" data-text="SOLDIERS">SOLDIERS</div>
+        <div class="line2 glitch-wrap" data-text="TM">TM</div>
+      </h1>
+      <p class="hero-subtitle">
+        Producciones con <span>actitud</span> y estilo propio.<br>
+        Animación que no sigue reglas.
+      </p>
+      <a href="#shows" class="hero-cta">
+        <span>VER PROYECTOS</span>
+        <div class="cta-arrow"></div>
+      </a>
+    </div>
+    <div class="scroll-hint">
+      <span>SCROLL</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker-wrap">
+    <div class="ticker-track">
+      <span>SOLDIERS TM</span><span class="ticker-dot">✦</span>
+      <span>ANIMACIÓN INDEPENDIENTE</span><span class="ticker-dot">✦</span>
+      <span>PRODUCCIONES ORIGINALES</span><span class="ticker-dot">✦</span>
+      <span>SIN REGLAS SIN LÍMITES</span><span class="ticker-dot">✦</span>
+      <span>ESTILO PROPIO</span><span class="ticker-dot">✦</span>
+      <span>SOLDIERS TM</span><span class="ticker-dot">✦</span>
+      <span>ANIMACIÓN INDEPENDIENTE</span><span class="ticker-dot">✦</span>
+      <span>PRODUCCIONES ORIGINALES</span><span class="ticker-dot">✦</span>
+      <span>SIN REGLAS SIN LÍMITES</span><span class="ticker-dot">✦</span>
+      <span>ESTILO PROPIO</span><span class="ticker-dot">✦</span>
+    </div>
+  </div>
+
+  <!-- SHOWS -->
+  <section id="shows">
+    <div class="shows-header reveal">
+      <span class="section-label">// 01 — PROYECTOS</span>
+      <h2 class="section-title">NUESTROS SHOWS</h2>
+    </div>
+    <div class="shows-grid">
+      <div class="show-card reveal">
+        <div class="card-img-wrap">
+          <img src="imagenes/felix.jpeg" alt="Félix y la piedra wunsh">
+          <div class="card-img-overlay"></div>
+        </div>
+        <div class="card-border"></div>
+        <div class="card-body">
+          <span class="card-tag">SERIE WEB · 2024</span>
+          <h3 class="card-title">Félix y la Piedra Wunsh</h3>
+          <p class="card-desc">Un zorro llamado Félix busca recuperar una piedra mágica robada, conociendo a Copo, un zorro de la nieve. La serie web parodia los videojuegos fracasados de Félix.</p>
+          <div class="card-arrow">VER MÁS →</div>
+        </div>
+      </div>
+
+      <div class="show-card reveal">
+        <div class="card-img-wrap">
+          <img src="imagenes/proyecto2.jpeg" alt="Proyecto 2">
+          <div class="card-img-overlay"></div>
+        </div>
+        <div class="card-border"></div>
+        <div class="card-body">
+          <span class="card-tag">EN DESARROLLO</span>
+          <h3 class="card-title">Proyecto Clasificado</h3>
+          <p class="card-desc">Próximamente revelaremos los detalles de este proyecto. La animación está en camino con todo el estilo que caracteriza a Soldiers TM.</p>
+          <div class="card-arrow">VER MÁS →</div>
+        </div>
+      </div>
+
+      <div class="show-card reveal">
+        <div class="card-img-wrap">
+          <img src="imagenes/proyectos.jpeg" alt="Próximos proyectos">
+          <div class="card-img-overlay"></div>
+        </div>
+        <div class="card-border"></div>
+        <div class="card-body">
+          <span class="card-tag">echo y listo para ver</span>
+          <h3 class="card-title">Próximos Proyectos</h3>
+          <p class="card-desc">Más contenido en camino. Síguenos en nuestras redes para ser el primero en enterarte de lo que viene.</p>
+          <div class="card-arrow">SEGUIR →</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE NOSOTROS -->
+  <section id="sobre-nosotros">
+    <div class="about-inner">
+      <div class="about-text reveal">
+        <span class="section-label">// 02 — NOSOTROS</span>
+        <h2 class="section-title">SOMOS<br>SOLDIERS TM</h2>
+        <p>Un estudio de animación independiente que nació de la pasión por las historias fuera de lo común. No seguimos fórmulas. Creamos mundos propios con personajes que tienen alma.</p>
+        <p>Cada proyecto que hacemos lleva nuestra firma: actitud, estilo y una visión que no se parece a nada más.</p>
+        <div class="about-stats">
+          <div class="stat-box">
+            <span class="stat-num">2024</span>
+            <span class="stat-label">AÑO DE FUNDACIÓN</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num">01+</span>
+            <span class="stat-label">SERIES EN PRODUCCIÓN</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num">100%</span>
+            <span class="stat-label">INDEPENDIENTE</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num">∞</span>
+            <span class="stat-label">IDEAS POR EXPLORAR</span>
+          </div>
+        </div>
+      </div>
+      <div class="about-visual reveal">
+        <div class="about-visual-inner">
+          <div class="about-big-text">NO<br>HAY<br>LÍMITES</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHOP -->
+  <section id="shop">
+    <div class="shop-inner reveal">
+      <span class="section-label">// 03 — TIENDA OFICIAL</span>
+      <h2 class="section-title">SHOP</h2>
+      <div class="shop-coming">PRÓXIMAMENTE</div>
+      <p class="shop-text">
+        La tienda oficial de Soldiers TM estará disponible muy pronto.<br>
+        Camisetas · Accesorios · Merch exclusivo.<br>
+        Todo con el sello de Soldiers TM.
+      </p>
+
+      <div class="shop-items-preview">
+        <div class="shop-item-placeholder">
+          <span class="item-num">001</span>
+          <div class="placeholder-icon">CAMISETA<br>OFICIAL</div>
+        </div>
+        <div class="shop-item-placeholder">
+          <span class="item-num">002</span>
+          <div class="placeholder-icon">HOODIE<br>LIMITED</div>
+        </div>
+        <div class="shop-item-placeholder">
+          <span class="item-num">003</span>
+          <div class="placeholder-icon">ACCESORIO<br>EXCLUSIVO</div>
+        </div>
+        <div class="shop-item-placeholder">
+          <span class="item-num">004</span>
+          <div class="placeholder-icon">???<br>SORPRESA</div>
+        </div>
+      </div>
+
+      <a href="#" class="notify-btn"><span>AVÍSAME CUANDO ABRA</span></a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">SOLDIERS TM</div>
+      <p class="footer-copy">© 2026 SOLDIERS TM — TODOS LOS DERECHOS RESERVADOS</p>
+      <div class="footer-socials">
+        <a href="https://www.youtube.com/@SOLDIERS_TM" target="_blank" rel="noopener noreferrer" class="social-link">YT</a>
+        <a href="https://www.instagram.com/soldier_team2025" target="_blank" rel="noopener noreferrer" class="social-link">IG</a>
+        <a href="https://x.com/SOLDIERS_TM" target="_blank" rel="noopener noreferrer" class="social-link">X</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // CURSOR
+    const cursor = document.getElementById('cursor');
+    const ring = document.getElementById('cursorRing');
+    let mouseX = 0, mouseY = 0;
+    let ringX = 0, ringY = 0;
+
+    document.addEventListener('mousemove', e => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      cursor.style.left = mouseX + 'px';
+      cursor.style.top = mouseY + 'px';
+    });
+
+    function animateRing() {
+      ringX += (mouseX - ringX) * 0.12;
+      ringY += (mouseY - ringY) * 0.12;
+      ring.style.left = ringX + 'px';
+      ring.style.top = ringY + 'px';
+      requestAnimationFrame(animateRing);
+    }
+    animateRing();
+
+    // SCROLL REVEAL
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => {
+            entry.target.classList.add('visible');
+          }, i * 100);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    reveals.forEach(el => observer.observe(el));
+
+    // NAV ACTIVE
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('nav a');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(s => {
+        if (window.scrollY >= s.offsetTop - 200) current = s.id;
+      });
+      navLinks.forEach(link => {
+        link.style.color = '';
+        if (link.getAttribute('href') === '#' + current) {
+          link.style.color = '#00ffff';
+          link.style.textShadow = '0 0 15px #00ffff';
+        }
+      });
+    });
+
+    // PARALLAX HERO ORBS
+    window.addEventListener('scroll', () => {
+      const scrollY = window.scrollY;
+      const grid = document.querySelector('.hero-grid');
+      if (grid) grid.style.transform = `perspective(800px) rotateX(20deg) translateY(${scrollY * 0.3}px)`;
+    });
+  </script>
+</body>
+</html>
